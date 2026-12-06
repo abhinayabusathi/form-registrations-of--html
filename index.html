@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf2f8;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2874a6;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2874a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #154360;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    <form id="myForm">
+
+        <input type="text" id="name"
+        placeholder="Enter your name" required
+        minlength="3">
+
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <input type="tel" id="phone"
+        placeholder="Enter 10-digit phone number"
+        pattern="[0-9]{10}" required>
+
+        <input type="password" id="password"
+        placeholder="Enter password"
+        minlength="6" required>
+
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+        </select>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    document.getElementById("myForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let phone = document.getElementById("phone").value;
+        let password = document.getElementById("password").value;
+
+        if (name.trim().length < 3) {
+            alert("Name must contain at least 3 characters");
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Enter a valid 10-digit phone number");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Password must contain at least 6 characters");
+            return;
+        }
+
+        document.getElementById("message").innerHTML =
+        "Registration Successful!";
+
+        document.getElementById("myForm").reset();
+    });
+</script>
+
+</body>
+</html>
